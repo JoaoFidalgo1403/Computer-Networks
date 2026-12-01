@@ -1,38 +1,12 @@
-<h1>Simple Examples of TCP and UDP connections between Client and Server
-</h1>
+# Computer Networks: Auction System
 
-<p>Here you find a file for the UDP client and another for the UDP server. Same goes for the TCP connection.
-</p>
+Project for the **Computer Networks (RC)** course at Instituto Superior Técnico, 2023/2024.
 
-<p>To run the client/server using UDP, compile like so:
-</p>
+An online **auction system** written in **C** with the sockets API. It has two programs:
 
-```
-gcc client_UDP.c -o clientUDP;
-gcc server_UDP.c -o serverUDP;
-```
+- **Auction Server (`as`):** stores users and auctions on disk, and answers requests over **UDP** (short requests such as login, listing auctions or showing an auction's record) and **TCP** (requests that carry files or need reliable delivery, such as opening an auction with an image, bidding or downloading an auction's image).
+- **User (`user`):** a command-line client for registering and logging in, opening and closing auctions, bidding, and checking your auctions, your bids and any auction's history.
 
-<p>Same thing for the connection using TCP:
-</p>
+Both sides follow a custom text protocol defined by the course, with a three-letter code for each request and reply.
 
-```
-gcc client_TCP.c -o clientTCP;
-gcc server_TCP.c -o serverTCP;
-```
-
-<p>To run is simply...</p>
-
-```
-./clientUDP
-```
-```
-./serverUDP
-```
-```
-./clientTCP
-```
-```
-./serverTCP
-```
-
-<p>Remember to run Clients and Servers on DIFFERENT Terminals.</p>
+The repository also includes the small TCP and UDP client/server examples we started from, in `simpleExamples_TCP-UDP/`.
